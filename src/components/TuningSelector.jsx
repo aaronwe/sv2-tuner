@@ -20,22 +20,24 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                 </select>
             </div>
 
-            <div className="control-group">
-                <label htmlFor="root">Tonal Center</label>
-                <select id="root" value={rootNote} onChange={(e) => setRootNote(e.target.value)} disabled={tuning === 'equal'}>
-                    {['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'].map(n =>
-                        <option key={n} value={n}>{n}</option>
-                    )}
-                </select>
-            </div>
+            <div className="flex-row-2">
+                <div className="control-group">
+                    <label htmlFor="root">Tonal Center</label>
+                    <select id="root" value={rootNote} onChange={(e) => setRootNote(e.target.value)} disabled={tuning === 'equal'}>
+                        {['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'].map(n =>
+                            <option key={n} value={n}>{n}</option>
+                        )}
+                    </select>
+                </div>
 
-            <div className="control-group">
-                <label htmlFor="wolf">Wolf Interval / Break</label>
-                <select id="wolf" value={wolfInterval} onChange={(e) => setSetWolfInterval(e.target.value)} disabled={tuning === 'equal'}>
-                    <option value="G#-Eb">G# - Eb (Standard)</option>
-                    <option value="C#-G#">C# - G# (Flat shift)</option>
-                    <option value="D#-Bb">D# - Bb (Sharp shift)</option>
-                </select>
+                <div className="control-group">
+                    <label htmlFor="wolf">Wolf Interval / Break</label>
+                    <select id="wolf" value={wolfInterval} onChange={(e) => setWolfInterval(e.target.value)} disabled={tuning === 'equal'}>
+                        <option value="G#-Eb">G# - Eb</option>
+                        <option value="C#-G#">C# - G#</option>
+                        <option value="D#-Bb">D# - Bb</option>
+                    </select>
+                </div>
             </div>
 
             <button className="hardware-btn send-btn">Apply to SV-2</button>

@@ -160,7 +160,7 @@
 
 .svg-container {
   width: 100%;
-  max-width: 250px;
+  max-width: 100%;
   aspect-ratio: 1;
   background: radial-gradient(circle, #2a2a2a 0%, #151515 100%);
   border-radius: 50%;
@@ -186,10 +186,6 @@ svg {
 .circle-node.clickable:hover .node-bg {
   stroke: var(--vintage-orange);
   fill: #333;
-}
-
-.circle-node.clickable:hover {
-  transform: scale(1.1);
 }
 
 .node-bg {
@@ -255,4 +251,69 @@ svg {
   color: #bbb;
   font-size: 0.9rem;
   margin-bottom: 0;
+}
+
+/* UI Compaction Helpers (Phase 3) */
+.flex-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hardware-input {
+  width: 100%;
+  padding: 0.6rem;
+  background: #111;
+  color: var(--vintage-orange);
+  border: 1px solid #000;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.95rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hardware-input:focus {
+  outline: none;
+  border-color: #555;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 5px rgba(255, 153, 0, 0.2);
+}
+
+.pill-btn-group {
+  display: flex;
+  background: #111;
+  border-radius: 4px;
+  border: 1px solid #000;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pill-btn {
+  flex: 1;
+  padding: 0.6rem;
+  background: transparent;
+  color: #888;
+  border: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-right: 1px solid #000;
+}
+
+.pill-btn:last-child {
+  border-right: none;
+}
+
+.pill-btn.active {
+  background: #252525;
+  color: var(--vintage-orange);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.save-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
 }

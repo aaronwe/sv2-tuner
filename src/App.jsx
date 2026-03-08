@@ -44,31 +44,42 @@ function App() {
             wolfInterval={wolfInterval} setWolfInterval={setWolfInterval}
           />
 
-          {/* Phase 2: Save Controls Added */}
-          <div className="save-controls-container" style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #333' }}>
-            <h2 className="panel-title">Save to SV-2 Memory</h2>
+          {/* Phase 3: Save Controls UI Compacted */}
+          <div className="save-controls-container flex-row-2" style={{ marginTop: '1.2rem', paddingTop: '1.2rem', borderTop: '1px solid #333' }}>
 
             <div className="control-group">
-              <label htmlFor="saveDest">Memory Slot</label>
-              <select id="saveDest" value={saveDestination} onChange={(e) => setSaveDestination(parseInt(e.target.value, 10))}>
-                <option value={6}>User 1</option>
-                <option value={7}>User 2</option>
-              </select>
+              <label>Memory Slot</label>
+              <div className="pill-btn-group">
+                <button
+                  className={`pill-btn ${saveDestination === 6 ? 'active' : ''}`}
+                  onClick={() => setSaveDestination(6)}
+                >
+                  User 1
+                </button>
+                <button
+                  className={`pill-btn ${saveDestination === 7 ? 'active' : ''}`}
+                  onClick={() => setSaveDestination(7)}
+                >
+                  User 2
+                </button>
+              </div>
             </div>
 
-            <div className="control-group">
-              <label htmlFor="saveName">Scale Name</label>
-              <input
-                type="text"
-                id="saveName"
-                className="hardware-input"
-                value={saveName}
-                onChange={(e) => setSaveName(e.target.value)}
-                maxLength={16}
-              />
+            <div className="control-group save-row">
+              <div style={{ width: '100%' }}>
+                <label htmlFor="saveName">Scale Name</label>
+                <input
+                  type="text"
+                  id="saveName"
+                  className="hardware-input"
+                  value={saveName}
+                  onChange={(e) => setSaveName(e.target.value)}
+                  maxLength={16}
+                />
+              </div>
+              <button className="hardware-btn save-btn" style={{ margin: 0 }}>Save</button>
             </div>
 
-            <button className="hardware-btn save-btn">Save to SV-2</button>
           </div>
         </div>
 
