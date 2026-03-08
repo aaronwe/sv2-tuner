@@ -44,7 +44,18 @@ test.describe('SV-2 Tuner Layout Bounds Validation', () => {
         const box = await page.locator('.app-container').boundingBox();
         expect(box.height).toBeLessThanOrEqual(980);
 
+        // The document body MUST NOT overflow/scroll
         const hasOverflow = await page.evaluate(() => document.body.scrollHeight > document.documentElement.clientHeight);
         expect(hasOverflow).toBe(false);
+
+        // However, the internal drawer container MAY scroll
+        const drawerScrolls = await page.evaluate(() => {
+            const drawer = document.querySelector('.drawer-container');
+            if (!drawer) return false;
+            return drawer.scrollHeight > drawer.clientHeight;
+        });
+
+        // Depending on screen width `drawerScrolls` might be true or false.
+        // The critical assertion is the `hasOverflow` false above.
     });
 });

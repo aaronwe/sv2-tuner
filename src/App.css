@@ -6,7 +6,7 @@
   margin: 1rem auto;
 
   /* Sizing constraint to fit within 1000px viewport easily */
-  max-height: 950px;
+  max-height: 980px;
 
   background-color: var(--panel-bg);
   background-image:
@@ -218,11 +218,14 @@ svg {
 
 /* Educational Drawer */
 .drawer-container {
-  margin: 0 1.5rem 1.5rem;
+  margin: 0 1.5rem 1rem;
   background: #1e1e1e;
   border-top: 1px solid #333;
-  /* Fix layout shifting by enforcing a min-height for the text contents */
-  min-height: 250px;
+  /* Phase 5 internal scrolling properties */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
   display: flex;
   flex-direction: column;
   transition: all 0.3s ease-in-out;
