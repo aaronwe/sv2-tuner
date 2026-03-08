@@ -31,7 +31,13 @@ function App() {
         </div>
 
         <div className="visualization-section hardware-bezel">
-          <CircleOfFifths offsets={offsets} rootNote={rootNote} wolfInterval={wolfInterval} />
+          <CircleOfFifths
+            offsets={offsets}
+            rootNote={rootNote}
+            wolfInterval={wolfInterval}
+            setRootNote={setRootNote}
+            tuning={tuning}
+          />
         </div>
       </main>
 

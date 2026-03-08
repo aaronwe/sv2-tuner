@@ -6,8 +6,8 @@
   --text-main: #dddddd;
   --text-muted: #888888;
   --font-body: 'Inter', 'Segoe UI', sans-serif;
-  --bevel-light: rgba(255,255,255,0.1);
-  --bevel-dark: rgba(0,0,0,0.8);
+  --bevel-light: rgba(255, 255, 255, 0.1);
+  --bevel-dark: rgba(0, 0, 0, 0.8);
 }
 
 * {
@@ -25,10 +25,14 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  /* Prevent scrolling if viewport is close to 1000px */
+  overflow-y: auto;
 }
 
 /* Typography */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -38,7 +42,7 @@ h1, h2, h3 {
 }
 
 p {
-  line-height: 1.6;
-  font-size: 0.95rem;
+  line-height: 1.5;
+  font-size: 0.9rem;
   margin-bottom: 1rem;
 }

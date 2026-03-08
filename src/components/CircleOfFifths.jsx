@@ -1,14 +1,16 @@
 import React from 'react';
 
-export default function CircleOfFifths({ offsets, rootNote, wolfInterval }) {
+export default function CircleOfFifths({ offsets, rootNote, wolfInterval, setRootNote, tuning }) {
     // Array in circle of fifths order
     const notes = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'Eb', 'Bb', 'F'];
     const radius = 110;
     const cx = 150;
     const cy = 150;
 
+    const isDisabled = tuning === 'equal';
+
     return (
-        <div className="circle-wrapper" data-testid="circle-of-fifths">
+        <div className={`circle-wrapper ${isDisabled ? 'disabled' : ''}`} data-testid="circle-of-fifths">
             <h2 className="panel-title">Circle of Fifths</h2>
             <div className="svg-container">
                 <svg viewBox="0 0 300 300">
@@ -20,9 +22,14 @@ export default function CircleOfFifths({ offsets, rootNote, wolfInterval }) {
                         const isRoot = note === rootNote;
 
                         return (
-                            <g key={note} className="circle-node">
-                                <circle cx={x} cy={y} r="22" className={`node-bg ${isRoot ? 'root-node' : ''}`} />
-                                <text x={x} y={y + 5} textAnchor="middle" className={`node-text ${isRoot ? 'root-text' : ''}`}>
+                            <g
+                                key={note}
+                                className={`circle-node ${isDisabled ? '' : 'clickable'}`}
+                                data-testid={`node-${note}`}
+                                onClick={() => !isDisabled && setRootNote && setRootNote(note)}
+                            >
+                                <circle cx={x} cy={y} r="22" className={`node-bg ${isRoot && !isDisabled ? 'root-node' : ''}`} />
+                                <text x={x} y={y + 5} textAnchor="middle" className={`node-text ${isRoot && !isDisabled ? 'root-text' : ''}`}>
                                     {note}
                                 </text>
                             </g>
