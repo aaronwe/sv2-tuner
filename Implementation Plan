@@ -1,0 +1,52 @@
+# SV-2 Tuner App - Implementation Plan
+
+## Goal Description
+The objective is to build a premium, educational web application that allows users to seamlessly apply historical and alternative tuning systems (temperaments) to their Korg SV-2 digital piano. It will feature a dynamic mathematical tuning engine capable of shifting the "wolf" interval for modern pop/rock contexts, an interactive visualizer (Circle of Fifths), and deeply educational content explaining the history and practical use of each tuning.
+
+## User Review Required
+> [!IMPORTANT]
+> The application will use the Web MIDI API. Web MIDI is supported well by Chrome and Edge, but is currently **not supported by Safari** without experimental flags. Confirmed that Chromium-only is acceptable. We will provide clear fallback instructions (e.g., "Please open this app in Google Chrome or Microsoft Edge") if the app is loaded in an unsupported browser.
+>
+> The SV-2 MIDI specification indicates that per-note tuning is done by repeatedly sending editing messages for `Group 2, Addr 1` (Note Selection) and `Group 2, Addr 2` (Tuning Value). We will implement a live-edit approach for on-the-fly tweaking, and we will **also include functionality to read the current scales (and names) saved in User 1 and User 2**, as well as write new scales and names to those slots.
+
+## Proposed Architecture and Stack
+- **Framework**: Vite + React (Standard for modern, component-driven web apps).
+- **Styling**: Vanilla CSS. We will design a premium, "vintage hardware" aesthetic (dark matte metals, warm glowing indicators) to match the vibe of the SV-2.
+- **Audio/MIDI**: Native Web MIDI API (`navigator.requestMIDIAccess()`).
+
+## Proposed Features & Tuning List
+We will include a broad spectrum of historical tunings, falling into four main categories:
+1.  **Pythagorean Tuning**: Pure 3:2 fifths resulting in very sharp major thirds. Historically used in Medieval/early Renaissance music.
+2.  **Just Intonation (5-limit)**: Pure fifths and pure major thirds. Perfect for a single static key, but modulation is impossible.
+3.  **Meantone Temperaments**: Sacrificing the fifth to make the third pure.
+    - 1/4 Comma (Classic meantone, pure major thirds, harsh wolf).
+    - 1/3 Comma (Minor thirds are pure).
+    - 1/6 Comma (A smoother compromise).
+4.  **Well Temperaments**: Designed so all keys are playable, but each has a distinct "color" (crucial for Baroque music like Bach).
+    - Werckmeister III (The most famous, heavily favored for Bach).
+    - Vallotti (Standard in modern Baroque performance practice).
+    - Young / Kellner / Kirnberger III (Subtle variations on Well temperament).
+5.  **Modern**: Equal Temperament (the baseline).
+
+## Proposed Components
+### Core Logic
+*   **`src/services/tuningEngine.js`**: The mathematical core. Instead of static arrays, tunings will be generated procedurally based on their theoretical generation (chains of tempered fifths). This allows us to dynamically **shift the wolf fifth** to unused keys dynamically when the user selects a different Tonal Center or toggle requirements (e.g., "Must have a playable $\flat$VII"). **This file will be heavily commented** and structured pedagogically so that users or developers unfamiliar with the math can follow step-by-step how the commas are calculated and distributed.
+*   **`src/services/korgSysex.js`**: Translates the +/- cents offsets from the tuning engine into the exact 28-bit 2's complement hexadecimal SysEx byte arrays required by the Korg SV-2 parameter editing spec (`GROUP 02`, `ADDR 01` & `02`). It will also handle reading/writing the User 1 and User 2 scale presets and names.
+*   **`src/services/midi.js`**: Handles Web MIDI port connection, listener, and dispatching SysEx.
+
+### User Interface
+*   **`App.jsx`**: Main layout managing state (Selected Tuning, Tonal Center, MIDI Connection Status).
+*   **`components/CircleOfFifths.jsx`**: A dynamic, premium SVG/Canvas visualizer showing the chain of intervals, coloring pure intervals warmly and painting the "Wolf" bright red.
+*   **`components/TuningSelector.jsx`**: For picking the temperament and setting the root/wolf shift.
+*   **`components/EducationalDrawer.jsx`**: An elegant side-panel that reveals the history, vibe, and practical usage tips for the currently selected tuning.
+
+## Verification Plan
+
+### Automated Tests
+*   **Unit Tests**: We'll write mathematical tests to ensure that the sum of cents around the circle of fifths for any closed temperament exactly equals 1200 cents, and that the "wolf" interval absorbs the correct comma (e.g., Syntonic Comma). Test the `korgSysEx` byte array generator against negative numbers.
+*   **UI Tests**: Automated tests to ensure the interface renders correctly and manages state properly. **An interface fail is a hard red blocker.**
+*   **MIDI Service Tests**: Tests for finding and sending data to the keyboard. **A MIDI fail is a warning** initially, but if an SV-2 is clearly connected (detected in the port list), failing to send or receive the current user tunings is a **hard blocker**.
+
+### Manual Verification
+*   **MIDI Virtual Port**: We'll route the Web App to a virtual MIDI monitor (like `MIDI Monitor` on Mac) to manually inspect the bytes being sent out when a tuning is applied.
+*   **Hardware Test**: You (the USER) will test the web app connected to your actual SV-2 via USB to confirm that playing a major triad (e.g., C-E-G in 1/4 comma meantone) sounds stunningly pure, and playing the wolf (e.g., G#-Eb) sounds appropriately terrifying!
