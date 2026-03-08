@@ -1,35 +1,45 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import './App.css';
+import CircleOfFifths from './components/CircleOfFifths';
+import TuningSelector from './components/TuningSelector';
+import EducationalDrawer from './components/EducationalDrawer';
+import { generateTuningOffsets } from './services/tuningEngine';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [tuning, setTuning] = useState('equal');
+  const [rootNote, setRootNote] = useState('C');
+  const [wolfInterval, setWolfInterval] = useState('G#-Eb');
+  const [midiStatus, setMidiStatus] = useState('disconnected');
+
+  // Currently just generating offsets for visualization (not sending to SV-2 yet in this iteration)
+  const offsets = generateTuningOffsets(tuning, rootNote, wolfInterval);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app-container">
+      <header className="hardware-header">
+        <h1>Korg SV-2 Historical Tuner</h1>
+        <div className={`status-light ${midiStatus === 'connected' ? 'on' : 'off'}`}></div>
+      </header>
+
+      <main className="main-panel">
+        <div className="controls-section hardware-bezel">
+          <TuningSelector
+            tuning={tuning} setTuning={setTuning}
+            rootNote={rootNote} setRootNote={setRootNote}
+            wolfInterval={wolfInterval} setWolfInterval={setWolfInterval}
+          />
+        </div>
+
+        <div className="visualization-section hardware-bezel">
+          <CircleOfFifths offsets={offsets} rootNote={rootNote} wolfInterval={wolfInterval} />
+        </div>
+      </main>
+
+      <aside className="drawer-container hardware-bezel">
+        <EducationalDrawer tuning={tuning} />
+      </aside>
+    </div>
+  );
 }
 
-export default App
+export default App;
