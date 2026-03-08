@@ -44,10 +44,10 @@ function App() {
             wolfInterval={wolfInterval} setWolfInterval={setWolfInterval}
           />
 
-          {/* Phase 3: Save Controls UI Compacted */}
-          <div className="save-controls-container flex-row-2" style={{ marginTop: '1.2rem', paddingTop: '1.2rem', borderTop: '1px solid #333' }}>
+          {/* Phase 4: Save Controls Re-Flow */}
+          <div className="save-controls-container" style={{ marginTop: '1.2rem', paddingTop: '1.2rem', borderTop: '1px solid #333' }}>
 
-            <div className="control-group">
+            <div className="control-group" style={{ marginBottom: 0 }}>
               <label>Memory Slot</label>
               <div className="pill-btn-group">
                 <button
@@ -65,8 +65,8 @@ function App() {
               </div>
             </div>
 
-            <div className="control-group save-row">
-              <div style={{ width: '100%' }}>
+            <div className="control-group save-row" style={{ marginTop: 0 }}>
+              <div className="save-row-input">
                 <label htmlFor="saveName">Scale Name</label>
                 <input
                   type="text"
@@ -77,10 +77,13 @@ function App() {
                   maxLength={16}
                 />
               </div>
-              <button className="hardware-btn save-btn" style={{ margin: 0 }}>Save</button>
+              <div className="save-row-btn">
+                <button className="hardware-btn save-btn" style={{ margin: 0, padding: '0.6rem 1.5rem', minHeight: '38px', height: '100%' }}>Save</button>
+              </div>
             </div>
 
           </div>
+
         </div>
 
         <div className="visualization-section hardware-bezel">
