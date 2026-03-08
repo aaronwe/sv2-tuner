@@ -56,15 +56,15 @@
 .main-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1rem;
+  padding: 1rem;
 }
 
 /* Hardware Bezels for components */
 .hardware-bezel {
   background: #252525;
   border-radius: 8px;
-  padding: 1.2rem;
+  padding: 1rem;
   box-shadow:
     inset 1px 1px 0 var(--bevel-light),
     inset -1px -1px 0 var(--bevel-dark),
@@ -84,7 +84,7 @@
 
 /* Form Controls */
 .control-group {
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .control-group label {
@@ -321,7 +321,7 @@ svg {
   border: 1px solid #000;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .pill-btn {

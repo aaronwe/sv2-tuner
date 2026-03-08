@@ -40,13 +40,17 @@ const EducationalDrawer = ({ tuning }) => {
 
     return (
         <div className={`drawer-container hardware-bezel ${isCollapsed ? 'collapsed' : ''}`}>
-            <div className="drawer-header" onClick={() => setIsCollapsed(!isCollapsed)}>
-                <h2 className="drawer-title">Tuning Information</h2>
-                <span className="drawer-toggle-icon">{isCollapsed ? '▼ SHOW' : '▲ HIDE'}</span>
-            </div>
+            {/* Phase 5: Title and Toggle Inline */}
+            <h2
+                className="panel-title drawer-inline-title"
+                onClick={() => setIsCollapsed(!isCollapsed)}
+                style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+            >
+                <span>{data.title}</span>
+                <span className="drawer-toggle-icon" style={{ fontSize: '0.8rem' }}>{isCollapsed ? '▼' : '▲'}</span>
+            </h2>
 
             <div className="educational-content text-gold">
-                <h2 className="panel-title" style={{ gridColumn: '1 / -1', marginBottom: '0.5rem' }}>{data.title}</h2>
                 <div className="info-block">
                     <h3>History & Theory</h3>
                     <p>{data.history}</p>
