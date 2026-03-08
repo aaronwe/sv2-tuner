@@ -97,9 +97,7 @@ function App() {
         </div>
       </main>
 
-      <aside className="drawer-container hardware-bezel">
-        <EducationalDrawer tuning={tuning} />
-      </aside>
+      <EducationalDrawer tuning={tuning} />
     </div>
   );
 }

@@ -225,13 +225,46 @@ svg {
   min-height: 250px;
   display: flex;
   flex-direction: column;
+  transition: all 0.3s ease-in-out;
+}
+
+.drawer-container.collapsed {
+  min-height: 0;
+  height: auto;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid #333;
+}
+
+.drawer-title {
+  font-size: 1rem;
+  color: #aaa;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.drawer-toggle-icon {
+  color: var(--vintage-orange);
+  font-weight: bold;
 }
 
 .educational-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  padding-bottom: 0.5rem;
+  padding: 1.2rem;
+}
+
+/* Hide content when collapsed */
+.drawer-container.collapsed .educational-content {
+  display: none;
 }
 
 .educational-content>h2 {
@@ -329,4 +362,29 @@ svg {
 .save-row-btn {
   white-space: nowrap;
   /* Prevent Save button from wrapping */
+}
+
+/* Mobile Responsiveness (Phase 4) */
+@media (max-width: 800px) {
+  .app-container {
+    max-height: none;
+    /* Let mobile scroll naturally */
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .main-panel {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .drawer-container {
+    min-height: auto;
+    margin: 0 1rem 1rem;
+  }
+
+  .educational-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
