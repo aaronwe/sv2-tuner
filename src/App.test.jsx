@@ -53,4 +53,15 @@ describe('SV-2 Tuner App UI Integration', () => {
         const rootSelect = screen.getByLabelText(/Tonal Center/i);
         expect(rootSelect.value).toBe('D');
     });
+
+    it('populates the save name input based on the current tuning', () => {
+        render(<App />);
+        const saveNameInput = screen.getByLabelText(/Scale Name/i);
+        expect(saveNameInput.value).toBe('Equal Temp');
+
+        const tuningSelect = screen.getByLabelText(/Temperament/i);
+        fireEvent.change(tuningSelect, { target: { value: 'pythagorean' } });
+
+        expect(saveNameInput.value).toBe('Pythag C'); // Default root is C
+    });
 });

@@ -4,10 +4,8 @@
  * @returns {number[]} Array of 4 hex bytes: [DATA_LSB_L, DATA_MSB_L, DATA_LSB_M, DATA_MSB_M]
  */
 export function encode28Bit(value) {
-    // Round to nearest integer just in case a float is passed
     let intValue = Math.round(value);
 
-    // Handle negative values with 28-bit 2's complement
     if (intValue < 0) {
         // 1 << 28 is 268435456
         intValue = 268435456 + intValue;
@@ -22,18 +20,29 @@ export function encode28Bit(value) {
 }
 
 /**
- * Generate a Change Integer Parameter SysEx message for Note Selection.
- * @param {number} midiNote 
- * @returns {number[]} Array of bytes representing the full SysEx message
+ * Generate a Request Parameter Value message
  */
-export function generateNoteSelectionSysex(midiNote) {
+export function generateRequestParameterSysex(group, addrLsb, addrMsb = 0x00) {
+    const header = [0xF0, 0x42, 0x30, 0x60, 0x00];
+    const funcCode = 0x62; // Request Parameter Value
+
+    return [
+        ...header,
+        funcCode,
+        group,
+        addrLsb,
+        addrMsb,
+        0xF7
+    ];
+}
+
+/**
+ * Generate a Change Integer Parameter SysEx message
+ */
+export function generateIntegerParameterSysex(group, addrLsb, addrMsb, dataValue) {
     const header = [0xF0, 0x42, 0x30, 0x60, 0x00];
     const funcCode = 0x60; // Change Integer Parameter
-    const group = 0x02;
-    const addrLsb = 0x01;  // Note Selection address
-    const addrMsb = 0x00;
-
-    const dataBytes = encode28Bit(midiNote);
+    const dataBytes = encode28Bit(dataValue);
 
     return [
         ...header,
@@ -47,18 +56,20 @@ export function generateNoteSelectionSysex(midiNote) {
 }
 
 /**
- * Generate a Change Integer Parameter SysEx message for Tuning Value.
- * @param {number} centsOffset - The detune amount in cents (-99 to 99 limit per manual, though 28-bit implies more range)
- * @returns {number[]} Array of bytes representing the full SysEx message
+ * Generate a Change String Parameter SysEx message
  */
-export function generateTuningValueSysex(centsOffset) {
+export function generateStringParameterSysex(group, addrLsb, stringValue, addrMsb = 0x00) {
     const header = [0xF0, 0x42, 0x30, 0x60, 0x00];
-    const funcCode = 0x60; // Change Integer Parameter
-    const group = 0x02;
-    const addrLsb = 0x02;  // Tuning Value address
-    const addrMsb = 0x00;
+    const funcCode = 0x60; // Change String Parameter (same func code, length payload differs)
 
-    const dataBytes = encode28Bit(centsOffset);
+    const length = stringValue.length;
+    const lengLsb = length & 0x7F;
+    const lengMsb = (length & 0x3f80) >> 7;
+
+    const asciiBytes = [];
+    for (let i = 0; i < length; i++) {
+        asciiBytes.push(stringValue.charCodeAt(i));
+    }
 
     return [
         ...header,
@@ -66,7 +77,42 @@ export function generateTuningValueSysex(centsOffset) {
         group,
         addrLsb,
         addrMsb,
-        ...dataBytes,
+        lengLsb,
+        lengMsb,
+        ...asciiBytes,
+        0x00, // String terminator
         0xF7
     ];
+}
+
+/**
+ * Generate a Command Message SysEx
+ */
+export function generateCommandSysex(group, addrLsb, addrMsb = 0x00) {
+    const header = [0xF0, 0x42, 0x30, 0x60, 0x00];
+    const funcCode = 0x64; // Command Message
+
+    return [
+        ...header,
+        funcCode,
+        group,
+        addrLsb,
+        addrMsb,
+        0xF7
+    ];
+}
+
+// ----- Aliases for easier use based on tests ----- //
+
+export function generateNoteSelectionSysex(midiNote) {
+    return generateIntegerParameterSysex(0x02, 0x01, 0x00, midiNote);
+}
+
+export function generateTuningValueSysex(centsOffset) {
+    return generateIntegerParameterSysex(0x02, 0x02, 0x00, centsOffset);
+}
+
+// Write Destination: 6 = User 1, 7 = User 2
+export function generateSaveDestinationSysex(destinationCode) {
+    return generateIntegerParameterSysex(0x02, 0x04, 0x00, destinationCode);
 }
