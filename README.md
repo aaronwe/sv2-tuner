@@ -5,7 +5,7 @@ A web-based historical tuning and temperament engine for the Korg SV-2 digital p
 ## Overview
 The Korg SV-2 is an incredible stage piano, but assigning custom tunings via the official editor can be a tedious process of manually calculating and inputting cents offsets for every single key.
 
-**KORG SV-2 TUNER** solves this by providing a one-click Web MIDI interface that instantly computes and transmits perfct mathematically-modeled historical tunings directly to your instrument.
+**KORG SV-2 TUNER** solves this by providing a one-click Web MIDI interface that instantly computes and transmits mathematically-modeled historical tunings directly to your instrument.
 
 ## Features
 *   **Web MIDI Integration:** Send tuning configurations instantly to your SV-2 over USB.
@@ -27,6 +27,9 @@ The Korg SV-2 is an incredible stage piano, but assigning custom tunings via the
 5. Ensure your SV-2 is connected via USB and powered on.
 
 *Note: The frontend tests can be executed via `npm test`.*
+
+## I don't have an SV-2. Will this work on my keyboard?
+Who knows! This uses the SV-2's specific MIDI SysEx messages to transmit tuning data. Other keyboards may require different messages. If you have a MIDI spec sheet for your keyboard, a coding agent should be able to read it and generate the appropriate SysEx messages. Feel free to open a pull request. If there's enough interest, building a v2 with support for multiple keyboards could be a fun project.
 
 ## License
 This project is licensed under the MIT License - see the `LICENSE` file for details.
