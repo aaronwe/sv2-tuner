@@ -21,6 +21,9 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                     </optgroup>
                     <optgroup label="Well Temperaments">
                         <option value="werckmeister_iii">Werckmeister III</option>
+                        <option value="vallotti">Vallotti (18th c.)</option>
+                        <option value="kirnberger_iii">Kirnberger III (1779)</option>
+                        <option value="lehman_bach">Bach WTC (Lehman 2005)</option>
                     </optgroup>
                 </select>
             </div>

@@ -39,6 +39,24 @@ const EducationalDrawer = ({ tuning }) => {
             history: 'A famous well temperament. It tempers only four fifths (by 1/4 comma), leaving the rest pure. This gives each key a unique "color".',
             vibe: 'Nuanced, characterful, expressive.',
             usage: 'J.S. Bach (The Well-Tempered Clavier), Buxtehude. Keys with fewer accidentals are purer, distant keys are more restless.'
+        },
+        'vallotti': {
+            title: 'Vallotti (18th c.)',
+            history: 'Invented by Francesco Vallotti, this elegant tuning distributes 1/6 of a Pythagorean comma across the 6 diatonic "white key" fifths, leaving the black keys pure.',
+            vibe: 'Symmetrical, pastoral, smooth.',
+            usage: 'Extremely popular for modern ensembles playing Baroque music (Handel, Vivaldi). Sits beautifully without being as harsh as older meantones.'
+        },
+        'kirnberger_iii': {
+            title: 'Kirnberger III (1779)',
+            history: 'Johann Kirnberger (a student of Bach) theorized this tuning to create mathematically pure C major and G major triads, while keeping distant keys playable.',
+            vibe: 'Starkly pure in central keys, intensely colorful in distant keys.',
+            usage: 'Transitionary period from the Baroque into the Classical era. Excellent for early Mozart and Haydn.'
+        },
+        'lehman_bach': {
+            title: 'Bach WTC (Lehman 2005)',
+            history: 'In 2005, Dr. Bradley Lehman decoded the famous "decorative squiggle" on the title page of Bach\'s Well-Tempered Clavier as literal tuning instructions for the 12 fifths.',
+            vibe: 'Complex, sophisticated, highly intentional "key color".',
+            usage: 'The perfect modern reconstruction for Bach\'s Well-Tempered Clavier and other high-Baroque contrapuntal works.'
         }
     };
 

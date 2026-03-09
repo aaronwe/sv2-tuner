@@ -25,6 +25,9 @@ function App() {
     if (tuning === '1/4_comma') suggested = `1/4 Mean ${rootNote}`;
     if (tuning === '1/6_comma') suggested = `1/6 Mean ${rootNote}`;
     if (tuning === 'werckmeister_iii') suggested = `Werck III ${rootNote}`;
+    if (tuning === 'vallotti') suggested = `Vallotti ${rootNote}`;
+    if (tuning === 'kirnberger_iii') suggested = `Kirnbgr 3 ${rootNote}`;
+    if (tuning === 'lehman_bach') suggested = `Bach WTC ${rootNote}`;
 
     // Korg SV-2 names are usually short. Respect character limits.
     setSaveName(suggested.substring(0, 16));
