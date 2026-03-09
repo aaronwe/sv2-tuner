@@ -35,6 +35,53 @@ describe('Tuning Mathematical Engine Core', () => {
         expect(wolfCount).toBe(1);
     });
 
+    describe('Meantone Temperaments', () => {
+        it('1/4-comma Meantone has exactly 11 fifths that are narrowed by 1/4 syntonic comma', () => {
+            const sizes = calculateCentsList('1/4_comma');
+            const pureFifth = 1200 * Math.log2(3 / 2); // 701.955
+            const expectedSize = pureFifth - (SYNTONIC_COMMA_CENTS / 4);
+
+            let meantoneCount = 0;
+            sizes.forEach(size => {
+                if (Math.abs(size - expectedSize) < 0.01) {
+                    meantoneCount++;
+                }
+            });
+
+            expect(meantoneCount).toBe(11);
+        });
+
+        it('1/6-comma Meantone has exactly 11 fifths that are narrowed by 1/6 syntonic comma', () => {
+            const sizes = calculateCentsList('1/6_comma');
+            const pureFifth = 1200 * Math.log2(3 / 2); // 701.955
+            const expectedSize = pureFifth - (SYNTONIC_COMMA_CENTS / 6);
+
+            let meantoneCount = 0;
+            sizes.forEach(size => {
+                if (Math.abs(size - expectedSize) < 0.01) {
+                    meantoneCount++;
+                }
+            });
+
+            expect(meantoneCount).toBe(11);
+        });
+
+        it('1/3-comma Meantone has exactly 11 fifths that are narrowed by 1/3 syntonic comma', () => {
+            const sizes = calculateCentsList('1/3_comma');
+            const pureFifth = 1200 * Math.log2(3 / 2); // 701.955
+            const expectedSize = pureFifth - (SYNTONIC_COMMA_CENTS / 3);
+
+            let meantoneCount = 0;
+            sizes.forEach(size => {
+                if (Math.abs(size - expectedSize) < 0.01) {
+                    meantoneCount++;
+                }
+            });
+
+            expect(meantoneCount).toBe(11);
+        });
+    });
+
     it('1/4 Comma Meantone computes correct offsets (pure thirds)', () => {
         // 1/4 comma meantone flattens 11 fifths by 1/4 of the syntonic comma.
         // This results in pure major thirds (exactly 386.314 cents).

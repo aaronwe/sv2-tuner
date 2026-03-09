@@ -39,6 +39,11 @@ function getTemperingProfile(tuningName) {
             profile[i] = -SYNTONIC_COMMA_CENTS / 6;
         }
         profile[11] = -PYTHAGOREAN_COMMA_CENTS - (11 * (-SYNTONIC_COMMA_CENTS / 6));
+    } else if (tuningName === '1/3_comma') {
+        for (let i = 0; i < 11; i++) {
+            profile[i] = -SYNTONIC_COMMA_CENTS / 3;
+        }
+        profile[11] = -PYTHAGOREAN_COMMA_CENTS - (11 * (-SYNTONIC_COMMA_CENTS / 3));
     } else if (tuningName === 'werckmeister_iii') {
         // Werckmeister III tempers 4 fifths by -1/4 pythagorean comma: C-G, G-D, D-A, and B-F#
         // Assuming our array starts generating from Eb (index 0 maps to Eb-Bb, 1 to Bb-F... 3 to C-G)
