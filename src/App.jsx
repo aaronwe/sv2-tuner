@@ -21,6 +21,7 @@ function App() {
   useEffect(() => {
     let suggested = tuning === 'equal' ? 'Equal Temp' : tuning;
     if (tuning === 'pythagorean') suggested = `Pythag ${rootNote}`;
+    if (tuning === '1/3_comma') suggested = `1/3 Mean ${rootNote}`;
     if (tuning === '1/4_comma') suggested = `1/4 Mean ${rootNote}`;
     if (tuning === '1/6_comma') suggested = `1/6 Mean ${rootNote}`;
     if (tuning === 'werckmeister_iii') suggested = `Werck III ${rootNote}`;
