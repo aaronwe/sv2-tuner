@@ -16,10 +16,10 @@ export const rootFifthsMap = {
 };
 
 export const getNoteNameFromFifths = (fifths) => {
-    const centerIndex = 14;
+    const centerIndex = 15;
     const namesMap = [
-        'Fbb', 'Cbb', 'Gbb', 'Dbb', 'Abb', 'Ebb', 'Bbb', // -14 to -8
-        'Fb', 'Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb',  // -7 to -1
+        'Fbb', 'Cbb', 'Gbb', 'Dbb', 'Abb', 'Ebb', 'Bbb', // -15 to -9
+        'Fb', 'Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', // -8 to -1
         'C', 'G', 'D', 'A', 'E', 'B', 'F#',  // 0 to 6
         'C#', 'G#', 'D#', 'A#', 'E#', 'B#', 'F##', // 7 to 13
         'C##', 'G##', 'D##', 'A##', 'E##', 'B##', 'F###' // 14 to 20

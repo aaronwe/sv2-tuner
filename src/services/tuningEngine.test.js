@@ -3,7 +3,9 @@ import {
     generateTuningOffsets,
     PYTHAGOREAN_COMMA_CENTS,
     SYNTONIC_COMMA_CENTS,
-    calculateCentsList
+    calculateCentsList,
+    getNoteNameFromFifths,
+    rootFifthsMap
 } from './tuningEngine';
 
 describe('Tuning Mathematical Engine Core', () => {
@@ -23,6 +25,20 @@ describe('Tuning Mathematical Engine Core', () => {
 
         expect(pureCount).toBe(11);
         expect(wolfCount).toBe(1);
+    });
+
+    it('getNoteNameFromFifths correctly maps absolute fifths to standard notation', () => {
+        expect(getNoteNameFromFifths(rootFifthsMap['C'])).toBe('C');
+        expect(getNoteNameFromFifths(rootFifthsMap['F'])).toBe('F');
+        expect(getNoteNameFromFifths(rootFifthsMap['Bb'])).toBe('Bb');
+        expect(getNoteNameFromFifths(rootFifthsMap['Gb'])).toBe('Gb');
+        expect(getNoteNameFromFifths(rootFifthsMap['C#'])).toBe('C#');
+        expect(getNoteNameFromFifths(rootFifthsMap['G#'])).toBe('G#');
+        expect(getNoteNameFromFifths(rootFifthsMap['A#'])).toBe('A#');
+
+        // Test outliers
+        expect(getNoteNameFromFifths(-15)).toBe('Fbb');
+        expect(getNoteNameFromFifths(20)).toBe('F###');
     });
 
     describe('Meantone Temperaments', () => {
