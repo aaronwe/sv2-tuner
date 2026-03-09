@@ -1,14 +1,6 @@
 import React from 'react';
 
 export default function TuningSelector({ tuning, setTuning, rootNote, setRootNote, wolfInterval, setWolfInterval }) {
-    const tunings = [
-        { id: 'equal', name: 'Equal Temperament' },
-        { id: 'pythagorean', name: 'Pythagorean' },
-        { id: '1/4_comma', name: 'Quarter-comma Meantone' },
-        { id: '1/6_comma', name: '1/6-comma Meantone' },
-        { id: 'werckmeister_iii', name: 'Werckmeister III' }
-    ];
-
     return (
         <div className="tuning-selector">
             <h2 className="panel-title">Tuning Controls</h2>
@@ -16,7 +8,20 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
             <div className="control-group">
                 <label htmlFor="tuning">Temperament</label>
                 <select id="tuning" value={tuning} onChange={(e) => setTuning(e.target.value)}>
-                    {tunings.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+                    <optgroup label="Equal Temperaments">
+                        <option value="equal">Equal Temperament</option>
+                    </optgroup>
+                    <optgroup label="Pythagorean Tuning">
+                        <option value="pythagorean">Pythagorean Tuning</option>
+                    </optgroup>
+                    <optgroup label="Meantone Temperaments">
+                        <option value="1/6_comma">1/6-comma Meantone</option>
+                        <option value="1/4_comma">1/4-comma Meantone</option>
+                        <option value="1/3_comma">1/3-comma Meantone</option>
+                    </optgroup>
+                    <optgroup label="Well Temperaments">
+                        <option value="werckmeister_iii">Werckmeister III</option>
+                    </optgroup>
                 </select>
             </div>
 

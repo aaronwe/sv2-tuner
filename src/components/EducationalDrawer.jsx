@@ -17,7 +17,7 @@ const EducationalDrawer = ({ tuning }) => {
             usage: 'Medieval and early Renaissance polyphony. Excellent for music based on open fourths and fifths (organum).'
         },
         '1/4_comma': {
-            title: 'Quarter-comma Meantone',
+            title: '1/4-comma Meantone',
             history: 'The standard tuning of the Renaissance and early Baroque. It narrows fifths specifically to create pure, beatless major thirds (ratio 5:4).',
             vibe: 'Sweet, resonant, pure.',
             usage: 'Renaissance polyphony, early Baroque keyboard music (Frescobaldi). Highly restrictive—playing in distant keys hits the unbearable "Wolf" interval.'
@@ -27,6 +27,12 @@ const EducationalDrawer = ({ tuning }) => {
             history: 'A milder meantone that was proposed as a compromise to allow slightly more modulation while retaining very sweet thirds.',
             vibe: 'Smooth, balanced, colorful.',
             usage: 'Late Baroque, general use for historical repertoire when 1/4 comma is too restrictive.'
+        },
+        '1/3_comma': {
+            title: '1/3-comma Meantone',
+            history: 'An extreme meantone temperament favored by Salinas in the 16th century. It narrows fifths drastically to produce pure minor thirds, leaving major thirds notably flat.',
+            vibe: 'Dark, intense, very resonant minor chords.',
+            usage: 'Specific late Renaissance vocal or organ music focusing heavily on minor tonalities where pure minor thirds are desired.'
         },
         'werckmeister_iii': {
             title: 'Werckmeister III',
