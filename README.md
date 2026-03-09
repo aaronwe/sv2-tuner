@@ -1,16 +1,36 @@
-# React + Vite
+# KORG SV-2 TUNER
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based historical tuning and temperament engine for the Korg SV-2 digital piano.
 
-Currently, two official plugins are available:
+## Overview
+The Korg SV-2 is an incredible stage piano, but assigning custom tunings via the official editor can be a tedious process of manually calculating and inputting cents offsets for every single key.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**KORG SV-2 TUNER** solves this by providing a one-click Web MIDI interface that instantly computes and transmits perfct mathematically-modeled historical tunings directly to your instrument.
 
-## React Compiler
+## Features
+*   **Web MIDI Integration:** Send tuning configurations instantly to your SV-2 over USB.
+*   **Dynamic Visualizer:** An interactive Circle of Fifths that visualizes the commas, pure intervals, and wolf tones of your selected tuning.
+*   **15-Key Enharmonic Engine:** True transposition across all 15 theoretical key signatures (`Cb` to `C#`). The engine understands the "enharmonic diesis"—meaning `Bb` and `A#` will correctly generate different physical offsets on your keyboard in meantone tunings.
+*   **Auto-Wolf Optimization:** If you want to play a flat-VII chord (e.g., Bb major in the key of C) in a meantone temperament, standard wolf placement will destroy the chord. The `Auto` setting dynamically floats the wolf interval to the correct mathematical spot relative to your Tonal Center, ensuring your primary chords are always harmonically pure.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Included Temperaments
+*   **Equal Temperament**
+*   **Pythagorean Tuning** (Pure 3:2 fifths)
+*   **Meantone Temperaments:** 1/3-comma, 1/4-comma, and 1/6-comma (Pure or highly optimized major thirds)
+*   **Well Temperaments:** Werckmeister III (1691), Vallotti (18th c.), Kirnberger III (1779), and Bach WTC (Lehman 2005)
 
-## Expanding the ESLint configuration
+## Local Development
+1. Clone the repository.
+2. Run `npm install` to install dependencies.
+3. Run `npm run dev` to start the Vite development server.
+4. Open the application in a Web MIDI-compatible browser (e.g., Google Chrome).
+5. Ensure your SV-2 is connected via USB and powered on.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+*Note: The frontend tests can be executed via `npm test`.*
+
+## License
+This project is licensed under the MIT License - see the `LICENSE` file for details.
+
+## Credits
+*   **Direction & Concept:** Aaron Weiss
+*   **Code Author:** Antigravity (AI System generated via Google Deepmind)
