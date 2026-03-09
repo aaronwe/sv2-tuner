@@ -4,7 +4,7 @@ import App from './App';
 describe('SV-2 Tuner App UI Integration', () => {
     it('renders the application title and Tuning Selector', () => {
         render(<App />);
-        expect(screen.getByText(/Korg SV-2 Historical Tuner/i)).toBeInTheDocument();
+        expect(screen.getByText(/KORG SV-2 TUNER/i)).toBeInTheDocument();
     });
 
     it('renders the Circle of Fifths visualization', () => {

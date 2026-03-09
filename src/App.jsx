@@ -36,7 +36,7 @@ function App() {
   return (
     <div className="app-container">
       <header className="hardware-header">
-        <h1>Korg SV-2 Historical Tuner</h1>
+        <h1>KORG SV-2 TUNER</h1>
         <div className={`status-light ${midiStatus === 'connected' ? 'on' : 'off'}`}></div>
       </header>
 
