@@ -20,7 +20,7 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                         <option value="1/3_comma">1/3-comma Meantone</option>
                     </optgroup>
                     <optgroup label="Well Temperaments">
-                        <option value="werckmeister_iii">Werckmeister III</option>
+                        <option value="werckmeister_iii">Werckmeister III (1691)</option>
                         <option value="vallotti">Vallotti (18th c.)</option>
                         <option value="kirnberger_iii">Kirnberger III (1779)</option>
                         <option value="lehman_bach">Bach WTC (Lehman 2005)</option>

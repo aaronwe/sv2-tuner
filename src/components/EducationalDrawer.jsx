@@ -35,7 +35,7 @@ const EducationalDrawer = ({ tuning }) => {
             usage: 'Specific late Renaissance vocal or organ music focusing heavily on minor tonalities where pure minor thirds are desired.'
         },
         'werckmeister_iii': {
-            title: 'Werckmeister III',
+            title: 'Werckmeister III (1691)',
             history: 'A famous well temperament. It tempers only four fifths (by 1/4 comma), leaving the rest pure. This gives each key a unique "color".',
             vibe: 'Nuanced, characterful, expressive.',
             usage: 'J.S. Bach (The Well-Tempered Clavier), Buxtehude. Keys with fewer accidentals are purer, distant keys are more restless.'
