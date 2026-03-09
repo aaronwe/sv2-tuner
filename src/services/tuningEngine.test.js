@@ -8,18 +8,8 @@ import {
 
 describe('Tuning Mathematical Engine Core', () => {
     it('Pythagorean tuning correctly returns pure 3:2 fifths', () => {
-        // Pythagorean tuning uses pure fifths (~701.955 cents) for all intervals except the wolf.
-        // The wolf must absorb the Pythagorean comma.
-        const pythagoreanOffsets = generateTuningOffsets('pythagorean', 'C', 'G#-Eb'); // wolf on G# to Eb
-
         // We expect 11 pure fifths
-        let pureFifthsCount = 0;
-        // We can just look at the generated scale degrees vs equal temperament?
-        // Wait, the tuning offsets are relative to equal temperament (ET).
-        // Let's test the calculateCentsList, which gives the exact interval in cents between adjacent keys
-        // in the circle of fifths.
-
-        const fifthIntervals = calculateCentsList('pythagorean', 'C', 'G#-Eb');
+        const fifthIntervals = calculateCentsList('pythagorean');
         const pureFifthCents = 1200 * Math.log2(3 / 2); // 701.955
         const expectedWolf = pureFifthCents - PYTHAGOREAN_COMMA_CENTS; // 678.495
 
@@ -136,36 +126,24 @@ describe('Tuning Mathematical Engine Core', () => {
     });
 
     it('1/4 Comma Meantone computes correct offsets (pure thirds)', () => {
-        // 1/4 comma meantone flattens 11 fifths by 1/4 of the syntonic comma.
-        // This results in pure major thirds (exactly 386.314 cents).
-        // Let's check the major third from C to E.
         const cToECentsString = calculateAndGetMajorThird('1/4_comma', 'C', 'C', 'E');
-        // Pure major third is 5/4 ratio -> 1200 * Math.log2(5/4) = 386.3137...
         expect(cToECentsString).toBeCloseTo(386.314, 2);
     });
 
-    it('Wolf interval shifting recalculates the array so the comma is placed on the newly requested interval', () => {
-        // If we shift the wolf from G#-Eb to C#-G#, the sizes of the fifths should reflect that.
-        const fifthIntervals1 = calculateCentsList('pythagorean', 'C', 'G#-Eb');
-        const fifthIntervals2 = calculateCentsList('pythagorean', 'C', 'C#-G#'); // typical wolf
 
-        // They shouldn't be identical because the wolf is in a different spot
-        expect(fifthIntervals1).not.toEqual(fifthIntervals2);
+    it('Wolf interval shifting recalculates the array using relative integer offsets', () => {
+        // Standard Auto (0) vs Flatter wolf (-1)
+        const standardOffsets = generateTuningOffsets('pythagorean', 'C', '0');
+        const shiftedOffsets = generateTuningOffsets('pythagorean', 'C', '-1');
 
-        // The sum should still be ~1200 cents around the circle
-        const sum1 = fifthIntervals1.reduce((a, b) => a + b, 0);
-        const sum2 = fifthIntervals2.reduce((a, b) => a + b, 0);
-
-        expect(sum1).toBeCloseTo(1200 * 7, 2); // 7 octaves of 1200 cents? Circle of fifths sums to 7 octaves.
-        expect(sum2).toBeCloseTo(1200 * 7, 2);
+        expect(standardOffsets).not.toEqual(shiftedOffsets);
     });
 
     it('Closed temperaments sum to exactly 1200 cents around the circle of fifths (or 7 octaves)', () => {
-        // A sequence of 12 fifths spans exactly 7 octaves = 8400 cents.
         const temperaments = ['pythagorean', '1/4_comma', '1/6_comma', 'werckmeister_iii', 'equal'];
 
         for (const temp of temperaments) {
-            const fifthIntervals = calculateCentsList(temp, 'C', 'G#-Eb');
+            const fifthIntervals = calculateCentsList(temp);
             const totalCents = fifthIntervals.reduce((a, b) => a + b, 0);
             expect(totalCents).toBeCloseTo(8400, 3);
         }
@@ -173,10 +151,7 @@ describe('Tuning Mathematical Engine Core', () => {
 
     // Helper for pure thirds
     function calculateAndGetMajorThird(tuning, root, startNote, endNote) {
-        // A simple mock for testing logic, assume it uses the engine to calculate actual sizes
-        const scaleCents = generateTuningOffsets(tuning, root, 'G#-Eb');
-        // generateTuningOffsets returns an array of 12 offsets from equal temperament.
-        // ET C = 0, C# = 100, D = 200, Eb = 300, E = 400 ...
+        const scaleCents = generateTuningOffsets(tuning, root, '0');
         const etIndex = { 'C': 0, 'E': 4 };
         const cAbs = etIndex['C'] * 100 + scaleCents[etIndex['C']];
         const eAbs = etIndex['E'] * 100 + scaleCents[etIndex['E']];

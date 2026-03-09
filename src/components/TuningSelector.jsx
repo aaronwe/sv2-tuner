@@ -1,4 +1,5 @@
 import React from 'react';
+import { rootFifthsMap, getNoteNameFromFifths } from '../services/tuningEngine';
 
 export default function TuningSelector({ tuning, setTuning, rootNote, setRootNote, wolfInterval, setWolfInterval }) {
     return (
@@ -32,7 +33,7 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                 <div className="control-group">
                     <label htmlFor="root">Tonal Center</label>
                     <select id="root" value={rootNote} onChange={(e) => setRootNote(e.target.value)} disabled={tuning === 'equal'}>
-                        {['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'].map(n =>
+                        {['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'].map(n =>
                             <option key={n} value={n}>{n}</option>
                         )}
                     </select>
@@ -46,9 +47,17 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                         onChange={(e) => setWolfInterval(e.target.value)}
                         disabled={tuning === 'equal' || ['werckmeister_iii', 'vallotti', 'kirnberger_iii', 'lehman_bach'].includes(tuning)}
                     >
-                        <option value="G#-Eb">G# - Eb</option>
-                        <option value="C#-G#">C# - G#</option>
-                        <option value="D#-Bb">D# - Bb</option>
+                        {(() => {
+                            const rootPos = rootFifthsMap[rootNote] || 0;
+                            const options = [];
+                            for (let shift = -5; shift <= 5; shift++) {
+                                const bottomNote = getNoteNameFromFifths(rootPos - 3 + shift);
+                                const topNote = getNoteNameFromFifths(rootPos + 8 + shift);
+                                const label = shift === 0 ? `Auto (${topNote}-${bottomNote})` : `${shift > 0 ? '+' : ''}${shift} Fifth${Math.abs(shift) === 1 ? '' : 's'} (${topNote}-${bottomNote})`;
+                                options.push(<option key={shift} value={shift.toString()}>{label}</option>);
+                            }
+                            return options;
+                        })()}
                     </select>
                 </div>
             </div>

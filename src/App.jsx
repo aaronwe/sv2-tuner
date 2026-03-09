@@ -8,7 +8,7 @@ import { generateTuningOffsets } from './services/tuningEngine';
 function App() {
   const [tuning, setTuning] = useState('equal');
   const [rootNote, setRootNote] = useState('C');
-  const [wolfInterval, setWolfInterval] = useState('G#-Eb');
+  const [wolfInterval, setWolfInterval] = useState('0');
   const [midiStatus, setMidiStatus] = useState('disconnected');
 
   // New States for Phase 2 Saving Feature

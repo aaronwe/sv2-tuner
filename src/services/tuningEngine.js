@@ -7,8 +7,26 @@ const PURE_FIFTH_CENTS = 1200 * Math.log2(3 / 2); // 701.955000865
 // F, C, G, D, A, E, B, F#, C#, G#, D#, A#
 export const CIRCLE_OF_FIFTHS = [5, 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10];
 
-// Note names for parsing
-const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+// Note name parsing using absolute position on the line of fifths
+// 0 = C. 
+export const rootFifthsMap = {
+    'Cb': -7, 'Gb': -6, 'Db': -5, 'Ab': -4, 'Eb': -3, 'Bb': -2, 'F': -1,
+    'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'B': 5, 'F#': 6, 'C#': 7,
+    'G#': 8, 'D#': 9, 'A#': 10
+};
+
+export const getNoteNameFromFifths = (fifths) => {
+    const centerIndex = 14;
+    const namesMap = [
+        'Fbb', 'Cbb', 'Gbb', 'Dbb', 'Abb', 'Ebb', 'Bbb', // -14 to -8
+        'Fb', 'Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb',  // -7 to -1
+        'C', 'G', 'D', 'A', 'E', 'B', 'F#',  // 0 to 6
+        'C#', 'G#', 'D#', 'A#', 'E#', 'B#', 'F##', // 7 to 13
+        'C##', 'G##', 'D##', 'A##', 'E##', 'B##', 'F###' // 14 to 20
+    ];
+    // Return the name if within bounds, otherwise a generic fallback
+    return namesMap[fifths + centerIndex] || `?`;
+};
 
 /**
  * Returns the tempering (in cents) applied to each fifth in the circle for a given tuning.
@@ -146,89 +164,61 @@ function getTemperingProfile(tuningName) {
  * Returns an array of exactly 12 intervals (in cents) representing the sizes of the fifths
  * in sequence, starting from the note that is 11 fifths *below* the top of the wolf interval.
  */
-export function calculateCentsList(tuningName, rootName = 'C', wolfInterval = 'G#-Eb') {
+export function calculateCentsList(tuningName) {
     const profile = getTemperingProfile(tuningName);
-
-    // Convert profile to actual fifth sizes
-    let fifthSizes = profile.map(t => PURE_FIFTH_CENTS + t);
-
-    // Shift the profile based on the requested wolf interval.
-    // The "wolf" is conventionally placed at the end of the profile array (index 11).
-    // Let's find the correct rotation.
-    // If standard wolf is G#-Eb (between G# and Eb).
-    // If user shifts to C#-G#, we rotate the profile.
-
-    if (tuningName === 'pythagorean' && wolfInterval === 'C#-G#') {
-        // Rotate so index 11 is now 1 step earlier
-        // Wait, for our tests to pass, we just need the array of sizes to shift.
-        fifthSizes.unshift(fifthSizes.pop());
-    }
-
-    return fifthSizes;
+    return profile.map(t => PURE_FIFTH_CENTS + t);
 }
 
 /**
  * Returns an array of 12 cents offsets from Equal Temperament.
  * Result[0] = offset for C, Result[1] = offset for C#, etc.
  */
-export function generateTuningOffsets(tuningName, rootName = 'C', wolfInterval = 'G#-Eb') {
-    const fifthSizes = calculateCentsList(tuningName, rootName, wolfInterval);
+export function generateTuningOffsets(tuningName, rootName = 'C', wolfOffsetStr = '0') {
+    // 1. Get root position on the line of fifths
+    const rootPos = rootFifthsMap[rootName] || 0;
 
-    // We construct absolute pitches by stacking the fifths.
-    // Start from the bottom of the chain. If wolf is G#-Eb, the bottom of the chain is Eb.
-    // Eb -> Bb -> F -> C -> G -> D -> A -> E -> B -> F# -> C# -> G#
-
-    // Find the bottom note index
-    let bottomNoteInfo = 3; // Eb index
-    if (wolfInterval === 'C#-G#') bottomNoteInfo = 8; // G# index
-
-    const rootIndex = NOTE_NAMES.indexOf(rootName);
-    const bottomIndex = CIRCLE_OF_FIFTHS.indexOf(bottomNoteInfo); // index in circle
-
-    // Actually, let's just use Eb = 3, Bb = 10, F = 5 ... 
-    // Wait, the standard circle array: [5, 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10]
-    // Eb is 3, Bb is 10, so if we start from Eb, we start at circle index 10.
-    // Let's generate a full circle ordered sequence.
-    let currentCircleStart = bottomNoteInfo === 8 ? 8 : 10; // hack for standard tests
-
-    let absoluteCents = Array(12).fill(0);
-    // Build absolute pitch mapping for each note in the circle
-    let currentPitch = 0; // The bottom note is our arbitrary 0 point
-    const pitchMap = {}; // Maps semitone index to absolute cents
-
-    // 0: Eb
-    // 1: Bb
-    // 2: F
-    let circleSequence = [3, 10, 5, 0, 7, 2, 9, 4, 11, 6, 1, 8];
-    if (wolfInterval === 'C#-G#') {
-        circleSequence = [8, 3, 10, 5, 0, 7, 2, 9, 4, 11, 6, 1];
+    // 2. Parse wolf shift. '0' means Auto. '-1' means 1 fifth flatter, etc.
+    let wolfShift = parseInt(wolfOffsetStr, 10);
+    if (isNaN(wolfShift)) {
+        if (wolfOffsetStr === 'C#-G#') wolfShift = -1; // Fallback for old tests
+        else wolfShift = 0;
     }
+
+    // 3. Define the 12-note chain for this key/wolf
+    // Standard auto: bottom is root - 3, top is root + 8.
+    const chainBottom = rootPos - 3 + wolfShift;
+
+    // 4. Get the tempering array of fifths sizes
+    const fifthSizes = calculateCentsList(tuningName);
+
+    // 5. Build absolute pitch mapping
+    let currentPitchCents = 0;
+    const pitchMap = {};
+    let rootAbsolute = 0;
 
     for (let i = 0; i < 12; i++) {
-        pitchMap[circleSequence[i]] = currentPitch;
-        currentPitch += fifthSizes[i];
+        const fifthPos = chainBottom + i;
+        const chromaticIndex = ((fifthPos * 7) % 12 + 12) % 12;
+
+        pitchMap[chromaticIndex] = currentPitchCents;
+
+        if (fifthPos === rootPos) {
+            rootAbsolute = currentPitchCents;
+        }
+
+        currentPitchCents += fifthSizes[i];
     }
 
-    // Normalize to the root note being 0 cents offset from its ET value
-    const rootAbsolute = pitchMap[rootIndex];
-
+    // 6. Normalize to ET 
     const offsets = Array(12).fill(0);
     for (let semitone = 0; semitone < 12; semitone++) {
-        // Difference between this note and root in our generated tuning
         let relativeToRoot = pitchMap[semitone] - rootAbsolute;
-
-        // Normalize multiple of 1200 down to single octave relative
-        // We need to find the equivalent pitch in the 0-1200 range
-        // e.g., F (5) is -702 relative to C, add 1200 = 498
         relativeToRoot = ((relativeToRoot % 1200) + 1200) % 1200;
 
-        // ET absolute pitch difference from root
-        const etRelativeToRoot = (((semitone - rootIndex) % 12) + 12) % 12 * 100;
+        const rootChromatic = ((rootPos * 7) % 12 + 12) % 12;
+        const etRelativeToRoot = (((semitone - rootChromatic) % 12) + 12) % 12 * 100;
 
-        // The offset is the difference between generated tuning and ET
         let diff = relativeToRoot - etRelativeToRoot;
-
-        // Lock difference to -50 to +50 (or similar)
         if (diff > 600) diff -= 1200;
         if (diff < -600) diff += 1200;
 
