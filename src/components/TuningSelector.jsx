@@ -40,7 +40,12 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
 
                 <div className="control-group">
                     <label htmlFor="wolf">Wolf Interval / Break</label>
-                    <select id="wolf" value={wolfInterval} onChange={(e) => setWolfInterval(e.target.value)} disabled={tuning === 'equal'}>
+                    <select
+                        id="wolf"
+                        value={wolfInterval}
+                        onChange={(e) => setWolfInterval(e.target.value)}
+                        disabled={tuning === 'equal' || ['werckmeister_iii', 'vallotti', 'kirnberger_iii', 'lehman_bach'].includes(tuning)}
+                    >
                         <option value="G#-Eb">G# - Eb</option>
                         <option value="C#-G#">C# - G#</option>
                         <option value="D#-Bb">D# - Bb</option>
