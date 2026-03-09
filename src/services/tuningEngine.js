@@ -10,9 +10,9 @@ export const CIRCLE_OF_FIFTHS = [5, 0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10];
 // Note name parsing using absolute position on the line of fifths
 // 0 = C. 
 export const rootFifthsMap = {
-    'Cb': -7, 'Gb': -6, 'Db': -5, 'Ab': -4, 'Eb': -3, 'Bb': -2, 'F': -1,
+    'Fb': -8, 'Cb': -7, 'Gb': -6, 'Db': -5, 'Ab': -4, 'Eb': -3, 'Bb': -2, 'F': -1,
     'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'B': 5, 'F#': 6, 'C#': 7,
-    'G#': 8, 'D#': 9, 'A#': 10
+    'G#': 8, 'D#': 9, 'A#': 10, 'E#': 11
 };
 
 export const getNoteNameFromFifths = (fifths) => {

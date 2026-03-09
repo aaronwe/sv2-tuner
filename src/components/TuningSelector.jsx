@@ -33,7 +33,7 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                 <div className="control-group">
                     <label htmlFor="root">Tonal Center</label>
                     <select id="root" value={rootNote} onChange={(e) => setRootNote(e.target.value)} disabled={tuning === 'equal'}>
-                        {['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'].map(n =>
+                        {['Fb', 'Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#', 'E#'].map(n =>
                             <option key={n} value={n}>{n}</option>
                         )}
                     </select>

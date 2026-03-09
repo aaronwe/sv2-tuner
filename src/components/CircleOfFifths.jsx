@@ -8,6 +8,26 @@ export default function CircleOfFifths({ offsets, rootNote, wolfInterval, setRoo
 
     const isDisabled = tuning === 'equal';
 
+    const handleNodeClick = (note) => {
+        if (isDisabled) return;
+
+        if (note === rootNote && setRootNote) {
+            // Double click: toggle to enharmonic equivalent if available
+            const fifths = rootFifthsMap[note];
+            if (fifths !== undefined && fifths !== 0) {
+                // Determine direction to flip (flat -> sharp, or sharp -> flat)
+                const newFifths = fifths < 0 ? fifths + 12 : fifths - 12;
+                const newNoteName = getNoteNameFromFifths(newFifths);
+                if (newNoteName && newNoteName !== '?') {
+                    setRootNote(newNoteName);
+                    return;
+                }
+            }
+        }
+
+        if (setRootNote) setRootNote(note);
+    };
+
     // Generate the 12 enharmonically correct notes for the current active chain
     const rootPos = rootFifthsMap[rootNote] || 0;
     let wolfShift = parseInt(wolfInterval, 10);
@@ -45,7 +65,7 @@ export default function CircleOfFifths({ offsets, rootNote, wolfInterval, setRoo
                                 key={index}
                                 className={`circle-node ${isDisabled ? '' : 'clickable'}`}
                                 data-testid={`node-${index}`}
-                                onClick={() => !isDisabled && setRootNote && setRootNote(note)}
+                                onClick={() => handleNodeClick(note)}
                             >
                                 <circle cx={x} cy={y} r="22" className={`node-bg ${isRoot && !isDisabled ? 'root-node' : ''}`} />
                                 <text x={x} y={y + 5} textAnchor="middle" className={`node-text ${isRoot && !isDisabled ? 'root-text' : ''}`}>
