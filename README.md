@@ -1,6 +1,6 @@
 # KORG SV-2 TUNER
 
-A web-based historical tuning and temperament engine for the Korg SV-2 digital piano.
+A web-based historical tuning and temperament engine for the Korg SV-2 digital piano, [hosted on GitHub Pages](https://aaronwe.github.io/sv2-tuner/).
 
 ## Overview
 The Korg SV-2 is an incredible stage piano, but assigning custom tunings via the official editor can be a tedious process of manually calculating and inputting cents offsets for every single key.
