@@ -20,17 +20,17 @@ describe('Korg SysEx Generator', () => {
         expect(result).toEqual([0x4e, 0x7f, 0x7f, 0x7f]);
     });
 
-    it('Generate the correct full SysEx message for Note Selection (Group 2, Addr 1)', () => {
-        const result = generateNoteSelectionSysex(60);
+    it('Generate the correct full SysEx message for Note Selection', () => {
+        const result = generateNoteSelectionSysex(60); // Middle C
         expect(result).toEqual([
             0xF0, 0x42, 0x30, 0x60, 0x00,
             0x60, 0x02, 0x01, 0x00,
-            0x3c, 0x00, 0x00, 0x00,
+            0x3c, 0x00, 0x00, 0x00, // 60 in 28-bit
             0xF7
         ]);
     });
 
-    it('Generate the correct full SysEx message for Tuning Value (Group 2, Addr 2)', () => {
+    it('Generate the correct full SysEx message for Tuning Value', () => {
         const result = generateTuningValueSysex(-20);
         expect(result).toEqual([
             0xF0, 0x42, 0x30, 0x60, 0x00,
@@ -43,11 +43,11 @@ describe('Korg SysEx Generator', () => {
     // --- Phase 2: User Scale Save tests ---
 
     it('Generates Request Parameter Value message for reading User Name', () => {
-        // F0 42 30 60 00 62 02 0C 00 F7 (For User 1 Name)
-        const result = generateRequestParameterSysex(0x02, 0x0C);
+        // F0 42 30 60 00 62 02 05 00 F7 (For Scale Name)
+        const result = generateRequestParameterSysex(0x02, 0x05);
         expect(result).toEqual([
             0xF0, 0x42, 0x30, 0x60, 0x00,
-            0x62, 0x02, 0x0C, 0x00,
+            0x62, 0x02, 0x05, 0x00,
             0xF7
         ]);
     });

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
 const EducationalDrawer = ({ tuning }) => {
-    const [isCollapsed, setIsCollapsed] = useState(false);
 
     const content = {
         'equal': {
@@ -63,30 +62,18 @@ const EducationalDrawer = ({ tuning }) => {
     const data = content[tuning] || content['equal'];
 
     return (
-        <div className={`drawer-container hardware-bezel ${isCollapsed ? 'collapsed' : ''}`}>
-            {/* Phase 5: Title and Toggle Inline */}
-            <h2
-                className="panel-title drawer-inline-title"
-                onClick={() => setIsCollapsed(!isCollapsed)}
-                style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-            >
-                <span>{data.title}</span>
-                <span className="drawer-toggle-icon" style={{ fontSize: '0.8rem' }}>{isCollapsed ? '▼' : '▲'}</span>
-            </h2>
-
-            <div className="educational-content text-gold">
-                <div className="info-block">
-                    <h3>History & Theory</h3>
-                    <p>{data.history}</p>
-                </div>
-                <div className="info-block">
-                    <h3>Sonic Character</h3>
-                    <p>{data.vibe}</p>
-                </div>
-                <div className="info-block" style={{ gridColumn: '1 / -1' }}>
-                    <h3>Practical Usage</h3>
-                    <p>{data.usage}</p>
-                </div>
+        <div className="educational-content text-gold" style={{ padding: '1rem' }}>
+            <div className="info-block">
+                <h3>History & Theory</h3>
+                <p>{data.history}</p>
+            </div>
+            <div className="info-block">
+                <h3>Sonic Character</h3>
+                <p>{data.vibe}</p>
+            </div>
+            <div className="info-block" style={{ gridColumn: '1 / -1' }}>
+                <h3>Practical Usage</h3>
+                <p>{data.usage}</p>
             </div>
         </div>
     );

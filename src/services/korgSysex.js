@@ -58,7 +58,7 @@ export function generateIntegerParameterSysex(group, addrLsb, addrMsb, dataValue
 /**
  * Generate a Change String Parameter SysEx message
  */
-export function generateStringParameterSysex(group, addrLsb, stringValue, addrMsb = 0x00) {
+export function generateStringParameterSysex(group = 0x02, addrLsb = 0x05, stringValue, addrMsb = 0x00) {
     const header = [0xF0, 0x42, 0x30, 0x60, 0x00];
     const funcCode = 0x60; // Change String Parameter (same func code, length payload differs)
 
@@ -101,8 +101,6 @@ export function generateCommandSysex(group, addrLsb, addrMsb = 0x00) {
         0xF7
     ];
 }
-
-// ----- Aliases for easier use based on tests ----- //
 
 export function generateNoteSelectionSysex(midiNote) {
     return generateIntegerParameterSysex(0x02, 0x01, 0x00, midiNote);

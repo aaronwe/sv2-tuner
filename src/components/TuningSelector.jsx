@@ -61,8 +61,6 @@ export default function TuningSelector({ tuning, setTuning, rootNote, setRootNot
                     </select>
                 </div>
             </div>
-
-            <button className="hardware-btn send-btn">Apply to SV-2</button>
         </div>
     );
 }
