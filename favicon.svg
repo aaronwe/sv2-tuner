@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#1A1A1A" />
+  <!-- White keys -->
+  <g transform="translate(8, 20)">
+    <rect x="0" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="12" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="24" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="36" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="48" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="60" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    <rect x="72" y="0" width="10" height="60" rx="2" fill="#EFEFEF" />
+    
+    <!-- Black keys -->
+    <!-- C#, D# -->
+    <rect x="8" y="0" width="6" height="35" rx="1" fill="#050505" />
+    <rect x="20" y="0" width="6" height="35" rx="1" fill="#050505" />
+    <!-- F#, G# -->
+    <rect x="44" y="0" width="6" height="35" rx="1" fill="#050505" />
+    <rect x="56" y="0" width="6" height="35" rx="1" fill="#050505" />
+    <!-- A# (Highlighted vintage orange) -->
+    <rect x="68" y="0" width="6" height="35" rx="1" fill="#FF9800" />
+  </g>
+</svg>
